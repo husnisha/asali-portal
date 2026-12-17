@@ -1,0 +1,18 @@
+name: Database keep-alive
+# Roadmap phase 1 (v4.31): the free Supabase database pauses after a week without activity.
+# This calls a harmless read-only function every two days so it stays awake.
+# The key below is the public (publishable) key that is already in the Portal page.
+on:
+  schedule:
+    - cron: '17 5 */2 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the database
+        run: |
+          curl -fsS -X POST 'https://lijcnouoipapgwcszoor.supabase.co/rest/v1/rpc/cc_ping' \
+            -H 'apikey: sb_publishable_HpApnSrE4zi2RXyNSCygFw_aIXvlf5S' -H 'Content-Type: application/json' -d '{}'
