@@ -1,6 +1,6 @@
 /* ASALI Project Team Portal – offline support (V5.0): the page itself is kept on the phone so it opens without a
    connection; the data and the records waiting to be sent are kept by the page. Always tries the network first. */
-const C = 'asali-portal-v5301';
+const C = 'asali-portal-v5301r2';
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['./', './index.html'])).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
