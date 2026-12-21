@@ -1538,13 +1538,14 @@ html.ar .cvh .g{text-align:right}
     let tl = $q('#mtitle'); if (!tl) { tl = document.createElement('div'); tl.id = 'mtitle'; $q('#panes').appendChild(tl); }
     let nv = $q('#mnav'); if (!nv) { nv = document.createElement('nav'); nv.id = 'mnav'; (DESK ? $q('#panes') : document.body).appendChild(nv); }
     const name = (X.me && typeof meName === 'function' && meName()) || '';
-    if (cur === 'home') hm.innerHTML = `<div class="mhh"><div class="lg" data-noi18n>${logoImg(30)}</div><div class="g">${name ? esc(name) : ''}</div><h1>Project Team Portal</h1><p>Choose a section</p></div><div class="mgrid">${S.filter(k => k !== 'guide' && k !== 'help').concat(fds(), S.filter(k => k === 'guide' || k === 'help')).map(k => `<button type="button" class="mt${isFd(k) ? ' fd' : ''}" data-msec="${k}"><span class="i">${icon(k, 30)}</span><b>${info(k)[0]}</b><small>${esc(info(k)[1])}</small></button>`).join('')}</div>`;
+    if (cur === 'home') hm.innerHTML = `<div class="mhh"><div class="lg" data-noi18n>${logoImg(30)}</div><div class="g">${name ? esc(name) : ''}</div>${(($q('#role') || {}).textContent || '').trim() ? `<div class="rl">${esc($q('#role').textContent.trim())}</div>` : ''}<h1>Project Team Portal</h1><p>Choose a section</p></div><div class="mgrid">${S.filter(k => k !== 'guide' && k !== 'help').concat(fds(), S.filter(k => k === 'guide' || k === 'help')).map(k => `<button type="button" class="mt${isFd(k) ? ' fd' : ''}" data-msec="${k}"><span class="i">${icon(k, 30)}</span><b>${info(k)[0]}</b><small>${esc(info(k)[1])}</small></button>`).join('')}</div>`;
     else if (cur === 'dash') hm.innerHTML = `<div class="mdw">${dashHtml()}</div>`;
     else if (isX(cur)) { try { hm.innerHTML = `<div class="mdw mx-${cur}">${XT()[cur].html()}</div>`; if (XT()[cur].after) XT()[cur].after(hm); } catch (e) { hm.innerHTML = '<div class="mdw"><p class="note">This section could not be drawn.</p></div>'; console.error(e); } }
     tl.innerHTML = cur === 'home' ? '' : `<span class="i">${ic(cur, 20)}</span><b>${SEC[cur][0]}</b><span style="flex:1"></span><button type="button" class="mb" data-msec="home">${ic('home', 18)}<span>Home</span></button>`;
     nv.innerHTML = ['home'].concat(S).map(k => `<button type="button" data-msec="${k}"${k === cur ? ' aria-current="page"' : ''}>${ic(k, 22)}<span>${k === 'home' ? 'Home' : SEC[k][0]}</span></button>`).join('');
     cls();
-    const a = nv.querySelector('[aria-current]'); if (a && a.scrollIntoView) try { a.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) { }
+    const a = nv.querySelector('[aria-current]'); if (a && a.dataset.msec !== 'home') { const h = nv.querySelector('[data-msec="home"]'), hw = h ? h.offsetWidth + 16 : 0, l = a.offsetLeft - hw - (nv.clientWidth - hw - a.offsetWidth) / 2; nv.scrollLeft = Math.max(0, l); } else nv.scrollLeft = 0;
+    if (!nv._wheel) { nv._wheel = 1; nv.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && nv.scrollWidth > nv.clientWidth) { nv.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false }); }
   }
   function go(k) { if (isFd(k)) { if (typeof tab === 'function') tab(k.slice(3)); return; } if (k === 'help') { const h = $q('#bhelp'); if (h) h.click(); return; } cur = k; paint(); try { if (typeof fitTables === 'function') setTimeout(fitTables, 60); } catch (e) { } const o = $q('#ov'); if (o) o.scrollTop = 0; const m = $q('#mhome'); if (m) m.scrollTop = 0; }
   let off = !!window.ASALI_HOME_OFF;   // the page as one list (used by the automated checks of the earlier versions)
@@ -1560,9 +1561,9 @@ html.ar .cvh .g{text-align:right}
 #mhome{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--bg,#F1F3F6);display:none;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 body.m-in.m-home #mhome{display:block}body.m-in.m-home #ov{display:none}
 body.m-in #ov{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
-.mhh{background:linear-gradient(150deg,#0A1426 0%,#12284C 60%,#1D4C8C 130%);color:#fff;padding:22px 20px 26px}
+.mhh{background:var(--rg,linear-gradient(150deg,#0A1426 0%,#12284C 60%,#1D4C8C 130%));color:#fff;padding:22px 20px 26px}body.r-coo{--rc:#8a5a00;--rc2:#fbf3df;--rc3:#5c3d00;--rg:linear-gradient(120deg,#3f2d0b 0%,#8a5a00 55%,#d4a017 115%)}body.r-cl{--rg:linear-gradient(120deg,#1e293b 0%,#334155 55%,#64748b 115%)}
 .mhh .lg{margin-bottom:14px;line-height:0}.mlogo{display:block;width:auto}#bar .ttl{display:inline-flex;align-items:center;gap:8px}
-.mhh .g{font-size:13px;opacity:.8;min-height:0}.mhh h1{margin:4px 0 2px;font-size:24px;font-weight:700;color:#fff}.mhh p{margin:0;font-size:14px;opacity:.85}
+.mhh .g{font-size:19px;font-weight:600;opacity:1;min-height:0;letter-spacing:.1px}.mhh .rl{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);font-size:14px;font-weight:600}.mhh .g .pv-av{width:46px!important;height:46px!important;font-size:16px!important}#bar #who{font-size:15px;color:#fff;font-weight:600;max-width:320px;flex-shrink:0}#bar #tabs{min-width:0;overflow-x:auto;scrollbar-width:none}#bar #tabs::-webkit-scrollbar{display:none}#bar #role{font-size:13.5px;font-weight:600;padding:5px 12px}.mhh h1{margin:4px 0 2px;font-size:24px;font-weight:700;color:#fff}.mhh p{margin:0;font-size:14px;opacity:.85}
 .mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:16px;max-width:900px;margin:0 auto}
 @media (min-width:700px){.mgrid{grid-template-columns:repeat(4,1fr)}}
 .mt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:start;background:#fff;border:1px solid #E1E6ED;border-radius:16px;padding:16px 14px;min-height:128px;color:#141E30;font:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(14,27,51,.05),0 8px 22px -14px rgba(14,27,51,.25)}
@@ -1578,7 +1579,7 @@ body.m-in.m-sec #mtitle{display:flex}body.m-in.m-sec #ov,body.m-in.m-sec #mhome{
 #mnav::-webkit-scrollbar{display:none}body.m-in #mnav{display:flex}
 #mnav button{flex:1 0 auto;min-width:68px;max-width:104px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 6px;border:0;border-radius:12px;background:none;color:#5A667A;font:600 10.5px/1.2 inherit;cursor:pointer}
 #mnav button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92px}
-#mnav button[aria-current]{background:#E8F1FB;color:#17294B}
+#mnav button[aria-current]{background:#E8F1FB;color:#17294B}#mnav button[data-msec=home]{position:sticky;left:0;z-index:3;background:#fff;box-shadow:-10px 0 0 #fff,10px 0 12px -10px rgba(16,32,64,.35)}#mnav button[data-msec=home][aria-current]{background:#E8F1FB}
 /* a section shows its own part of every project card */
 body.m-sec #ov .hero,body.m-sec #ov .wrap>div:first-child:not(.guide):not(.pband):not(.pcard):not(.card){display:none}
 body.m-sec:not(.ms-guide) #ov .guide{display:none}
@@ -1599,7 +1600,7 @@ body.m-sec:not(.ms-site) #ov .pcard.sq{display:none}body.ms-site #ov .pcard:not(
 .mdw .vchip{margin:0}
 /* desktop: the same icons; the sections sit in a strip under the top bar */
 body.dsk #mtitle{display:none!important}
-body.dsk #mnav{position:absolute;top:0;left:0;right:0;bottom:auto;height:52px;align-items:center;gap:4px;padding:0 22px;border-top:0;border-bottom:1px solid #E1E6ED;box-shadow:none;z-index:6}
+body.dsk #mnav{position:absolute;top:0;left:0;right:0;bottom:auto;height:52px;align-items:center;gap:4px;padding:0 22px 0 12px;overflow-x:auto;scrollbar-width:thin;border-top:0;border-bottom:1px solid #E1E6ED;box-shadow:none;z-index:6}
 body.dsk.m-in #mnav{display:none}body.dsk.m-in.m-sec #mnav{display:flex}
 body.dsk #mnav button{flex:0 0 auto;flex-direction:row;gap:8px;min-width:0;max-width:none;padding:8px 14px;border-radius:999px;font-size:13.5px}
 body.dsk #mnav button span{max-width:none}body.dsk #mnav button:hover{background:#F1F4F8;color:#17294B}body.dsk #mnav button[aria-current]:hover{background:#E8F1FB}
