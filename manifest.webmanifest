@@ -1,0 +1,30 @@
+{
+ "name": "ASALI Project Team Portal",
+ "short_name": "ASALI Team",
+ "description": "Project Team Portal of ASALI Engineering Consulting and Project Management",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#14212C",
+ "theme_color": "#14212C",
+ "lang": "en",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
