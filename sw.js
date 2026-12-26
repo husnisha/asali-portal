@@ -1,6 +1,6 @@
-/* ASALI Project Team Portal – V6.2. The page itself is kept on the phone so that it opens without a connection; data and records waiting to be sent are kept by the page.
+/* ASALI Project Team Portal – V6.3. The page itself is kept on the phone so that it opens without a connection; data and records waiting to be sent are kept by the page.
    Notifications: the message arrives encrypted, is shown here, and a press opens the Portal at the right section. No project data is stored by this file. */
-const C = 'asali-portal-v620';
+const C = 'asali-portal-v630';
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['./', './index.html', './manifest.webmanifest'])).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
