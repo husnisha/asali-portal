@@ -1,5 +1,5 @@
-/* ASALI.HR Employee App – V6.5. Keeps the pages of the app on the phone, so that it opens without a connection. Shows the messages. No personal data is stored by this file. */
-const C = 'asali-hr-650', FILES = ['./', 'index.html', 'config.js', 'core.js', 'app.js', 'clock.js', 'hr.js', 'web.js', 'zen.js', 'office.html', 'start.js', 'manifest.webmanifest', 'icon-192.png', 'f/en400.woff2', 'f/en500.woff2', 'f/en600.woff2', 'f/ar400.woff2', 'f/ar500.woff2', 'f/ar600.woff2'];
+/* ASALI.HR Employee App – V6.6. Keeps the pages of the app on the phone, so that it opens without a connection. Shows the messages. No personal data is stored by this file. */
+const C = 'asali-hr-660', FILES = ['./', 'index.html', 'config.js', 'core.js', 'app.js', 'clock.js', 'hr.js', 'web.js', 'zen.js', 'office.html', 'start.js', 'manifest.webmanifest', 'icon-192.png', 'f/en400.woff2', 'f/en500.woff2', 'f/en600.woff2', 'f/ar400.woff2', 'f/ar500.woff2', 'f/ar600.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => /^asali-hr-/.test(k) && k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => { const r = e.request, u = new URL(r.url); if (r.method !== 'GET' || u.origin !== self.location.origin) return;
