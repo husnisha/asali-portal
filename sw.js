@@ -17,5 +17,5 @@ self.addEventListener('push', e => {
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close(); const d = e.notification.data || {}, h = '#go=' + encodeURIComponent(d.g || '') + '&a=' + encodeURIComponent(d.a || '') + '&n=' + encodeURIComponent(d.i || '');
-  e.waitUntil((async () => { const L = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); for (const c of L) { const p = new URL(c.url).pathname; if (p.startsWith(new URL('./', self.location).pathname) && !/\/(training|hr)\//.test(p)) { await c.focus(); c.postMessage({ a6: 'go', g: d.g, a: d.a, i: d.i }); return; } } await self.clients.openWindow('./' + h); })());
+  e.waitUntil((async () => { const L = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); for (const c of L) { const p = new URL(c.url).pathname; if (p.startsWith(new URL('./', self.location).pathname) && !/\/(training|hr)\//.test(p)) { if (/\/pmo\//.test(p)) { try { const w = await c.navigate('./' + h); if (w) { await w.focus(); return; } } catch (x) { } continue; } await c.focus(); c.postMessage({ a6: 'go', g: d.g, a: d.a, i: d.i }); return; } } await self.clients.openWindow('./' + h); })());
 });
