@@ -14,7 +14,7 @@
     const r = await fetch(U + '/rest/v1/rpc/cc_pk_key', { method: 'POST', headers: { apikey: A, Authorization: 'Bearer ' + p.sess.access_token, 'Content-Type': 'application/json' }, body: '{}', cache: 'no-store' });
     if (r.status === 401) return stop('The sign-in has expired. Sign in to the Portal again.', 'p'); if (!r.ok) throw new Error('database ' + r.status);
     const k = await r.json(); if (!k) return stop('This page is for the PMO. Sign in to the Portal with the PMO login.', 'p');
-    const f = await fetch('m.bin?v=6653c8e599'); if (!f.ok) throw new Error('file ' + f.status); const d = new Uint8Array(await f.arrayBuffer());
+    const f = await fetch('m.bin?v=5549aededa'); if (!f.ok) throw new Error('file ' + f.status); const d = new Uint8Array(await f.arrayBuffer());
     const key = await crypto.subtle.importKey('raw', new Uint8Array(k.match(/../g).map(x => parseInt(x, 16))), 'AES-GCM', false, ['decrypt']), g = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, key, d.slice(12));
     const h = await new Response(new Blob([g]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); document.open(); document.write(h); document.close();
   } catch (e) { stop(navigator.onLine === false ? 'There is no connection.' : 'The Command Center could not be opened (' + (e.message || e) + ').', 'g'); }
